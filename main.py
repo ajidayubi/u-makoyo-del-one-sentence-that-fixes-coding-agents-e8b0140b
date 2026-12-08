@@ -36,6 +36,8 @@ def validate(sentence):
         raise ValueError("sentence must not have leading/trailing whitespace")
     if "  " in sentence:
         raise ValueError("sentence must not contain double spaces")
+    if sentence[-1] not in ".!?":
+        raise ValueError("sentence must end with terminal punctuation")
 
 
 def main():
